@@ -1,0 +1,13 @@
+{
+  "name": "guitar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A lightweight browser app for tracking guitar songs you want to learn, are learning, or already know.",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

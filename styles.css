@@ -1,0 +1,374 @@
+:root {
+  --bg: #f5efe3;
+  --panel: rgba(255, 250, 242, 0.92);
+  --panel-strong: #fff9f0;
+  --line: rgba(79, 53, 30, 0.14);
+  --text: #2d1d11;
+  --muted: #6d5847;
+  --accent: #bf5b31;
+  --accent-deep: #8c3a19;
+  --accent-soft: #f0c9b2;
+  --success: #2d7b56;
+  --shadow: 0 24px 60px rgba(84, 52, 24, 0.13);
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(191, 91, 49, 0.2), transparent 26%),
+    radial-gradient(circle at bottom right, rgba(45, 123, 86, 0.16), transparent 25%),
+    linear-gradient(145deg, #f7f0e2 0%, #eedfc7 100%);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.page-shell {
+  width: min(1200px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent-deep);
+  font-family: "Courier New", monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+}
+
+h1 {
+  max-width: 10ch;
+  margin-bottom: 12px;
+  font-size: clamp(2.8rem, 7vw, 5.4rem);
+  line-height: 0.94;
+}
+
+.hero-copy {
+  max-width: 56ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.add-song-button,
+.primary-button,
+.ghost-button,
+.inline-button {
+  border-radius: 999px;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid transparent;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.add-song-button,
+.primary-button,
+.inline-button {
+  background: var(--accent);
+  color: white;
+}
+
+.add-song-button:hover,
+.primary-button:hover,
+.inline-button:hover {
+  transform: translateY(-1px);
+  background: var(--accent-deep);
+}
+
+.ghost-button {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1.2fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.session-panel,
+.songs-panel,
+.detail-panel {
+  min-height: 540px;
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.panel-heading {
+  margin-bottom: 18px;
+}
+
+.panel-heading h2 {
+  margin-bottom: 0;
+  font-size: 1.8rem;
+}
+
+.mode-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.mode-card {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 18px;
+  text-align: left;
+  background: var(--panel-strong);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+}
+
+.mode-card:hover,
+.mode-card.is-active {
+  border-color: rgba(191, 91, 49, 0.4);
+  transform: translateY(-2px);
+}
+
+.mode-icon {
+  font-size: 1.6rem;
+}
+
+.mode-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.mode-description,
+.mode-count,
+.detail-meta,
+.song-subtitle,
+.empty-state,
+.resource-empty {
+  color: var(--muted);
+}
+
+.song-list {
+  display: grid;
+  gap: 12px;
+}
+
+.song-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: #fffdf8;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease;
+}
+
+.song-card:hover,
+.song-card.is-selected {
+  transform: translateY(-2px);
+  border-color: rgba(45, 123, 86, 0.42);
+}
+
+.song-card-top,
+.detail-top,
+.detail-actions,
+.dialog-actions,
+.resource-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.song-card-title,
+.detail-title {
+  margin-bottom: 4px;
+  font-size: 1.22rem;
+}
+
+.status-pill {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.status-not_learned {
+  background: #f6e7c8;
+  color: #84590b;
+}
+
+.status-learning {
+  background: #f8d9cd;
+  color: #8c3a19;
+}
+
+.status-learned {
+  background: #d7eedf;
+  color: #1f6645;
+}
+
+.detail-panel {
+  position: sticky;
+  top: 24px;
+}
+
+.detail-body {
+  display: grid;
+  gap: 18px;
+}
+
+.detail-meta {
+  display: grid;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.detail-actions {
+  flex-wrap: wrap;
+}
+
+.status-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.status-button {
+  padding: 0.72rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: white;
+}
+
+.status-button.is-current {
+  border-color: rgba(45, 123, 86, 0.45);
+  background: rgba(45, 123, 86, 0.08);
+}
+
+.resource-block,
+.notes-block,
+.detail-block {
+  padding: 16px;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.resource-link {
+  color: var(--accent-deep);
+}
+
+.song-dialog {
+  width: min(560px, calc(100% - 24px));
+  border: none;
+  border-radius: var(--radius-xl);
+  padding: 0;
+  box-shadow: var(--shadow);
+}
+
+.song-dialog::backdrop {
+  background: rgba(38, 26, 16, 0.38);
+  backdrop-filter: blur(6px);
+}
+
+.song-form {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  background: #fffaf2;
+}
+
+.song-form label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.song-form input,
+.song-form select,
+.song-form textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  color: var(--text);
+  background: white;
+  border: 1px solid rgba(79, 53, 30, 0.16);
+  border-radius: var(--radius-sm);
+}
+
+.empty-state,
+.empty-detail {
+  padding: 20px 4px;
+}
+
+.empty-state h3,
+.empty-detail h2 {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-panel {
+    position: static;
+  }
+
+  .hero {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  h1 {
+    max-width: 14ch;
+  }
+}

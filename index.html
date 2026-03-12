@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guitar Repertoire</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Practice companion</p>
+          <h1>Keep your guitar songs moving.</h1>
+          <p class="hero-copy">
+            Pick a session goal, jump into the right song, and keep the tabs or
+            tutorials you learned from one click away.
+          </p>
+        </div>
+        <button class="add-song-button" id="open-add-song" type="button">
+          Add song
+        </button>
+      </header>
+
+      <main class="layout">
+        <section class="session-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Start here</p>
+            <h2>What do you want to do today?</h2>
+          </div>
+          <div class="mode-grid" id="mode-grid"></div>
+        </section>
+
+        <section class="songs-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Song list</p>
+            <h2 id="list-title">Choose a practice mode</h2>
+          </div>
+          <div class="song-list" id="song-list"></div>
+        </section>
+
+        <aside class="detail-panel" id="detail-panel">
+          <div class="empty-detail">
+            <p class="eyebrow">Song details</p>
+            <h2>Select a song</h2>
+            <p>
+              You’ll see its current status, learning resources, notes, and the
+              last full playthrough here.
+            </p>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <dialog class="song-dialog" id="song-dialog">
+      <form class="song-form" id="song-form" method="dialog">
+        <div class="dialog-heading">
+          <p class="eyebrow">New song</p>
+          <h2>Add something to your practice list</h2>
+        </div>
+
+        <label>
+          Song title
+          <input id="song-title" name="title" type="text" required />
+        </label>
+
+        <label>
+          Artist or notes
+          <input id="song-artist" name="artist" type="text" />
+        </label>
+
+        <label>
+          Status
+          <select id="song-status" name="status">
+            <option value="not_learned">Not learned</option>
+            <option value="learning">Learning</option>
+            <option value="learned">Learned</option>
+          </select>
+        </label>
+
+        <label>
+          Learning resource label
+          <input
+            id="song-resource-label"
+            name="resourceLabel"
+            type="text"
+            placeholder="Ultimate Guitar tabs"
+          />
+        </label>
+
+        <label>
+          Learning resource link
+          <input
+            id="song-resource-url"
+            name="resourceUrl"
+            type="url"
+            placeholder="https://..."
+          />
+        </label>
+
+        <label>
+          Notes
+          <textarea
+            id="song-notes"
+            name="notes"
+            rows="4"
+            placeholder="Capo on 2, focus on bridge transitions..."
+          ></textarea>
+        </label>
+
+        <div class="dialog-actions">
+          <button class="ghost-button" id="cancel-add-song" type="button">
+            Cancel
+          </button>
+          <button class="primary-button" type="submit">Save song</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="mode-card-template">
+      <button class="mode-card" type="button">
+        <span class="mode-icon"></span>
+        <span class="mode-name"></span>
+        <span class="mode-description"></span>
+        <span class="mode-count"></span>
+      </button>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
